@@ -1,0 +1,47 @@
+turn_off_public_spaces:
+  alias: Turn off Public Spaces
+  sequence:
+  - service: light.turn_off
+    data: {}
+    target:
+      area_id:
+      - den
+      - living_room
+      - kitchen
+      - entry
+      - dining_room
+      - back_door
+      entity_id: light.path_lights
+  mode: single
+  icon: mdi:home-outline
+good_night:
+  alias: Good Night
+  sequence:
+  - service: scene.turn_on
+    target:
+      entity_id: scene.good_night
+    metadata: {}
+  - service: script.turn_off_public_spaces
+    data: {}
+  - service: light.turn_off
+    data: {}
+    target:
+      area_id: office
+  - service: lock.lock
+    data: {}
+    target:
+      entity_id: lock.back_door
+  mode: single
+turn_on_sports:
+  alias: Apple TV -> FuboTV
+  sequence:
+  - service: media_player.turn_on
+    data: {}
+    target:
+      device_id: 1a80941e21061c147df23a828c595878
+  - service: media_player.select_source
+    data:
+      source: fuboTV
+    target:
+      device_id: 1a80941e21061c147df23a828c595878
+  mode: single

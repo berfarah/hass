@@ -1,0 +1,33 @@
+# Home Assistant Core
+.HA_VERSION
+.ha_run.lock
+.storage/
+.cloud/
+tts/
+certs/
+.cache
+
+# Exclude logs
+*.log
+*.log.fault
+*.log.[0-9]
+OZW_Log.txt
+
+# Databases (large and constantly changing)
+*.db
+*.db-shm
+*.db-wal
+pyozw.sqlite
+
+# Sensitive Information
+secrets.yaml
+.ssh/
+id_rsa*
+*.august.conf
+
+
+# Exclude HACS managed components (optional, uncomment if you don't want them in git)
+custom_components/**
+themes/**
+www/community/**
+

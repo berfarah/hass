@@ -1,0 +1,231 @@
+- id: '1667343806898'
+  name: Good Night
+  entities:
+    light.master_lights:
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 38
+      friendly_name: Master Lights
+      supported_features: 40
+      state: 'on'
+    light.master_nancy_s_night_stand:
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 102
+      friendly_name: Master Nancy's Night Stand
+      supported_features: 40
+      state: 'on'
+    light.master_bernardo_s_night_stand:
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 102
+      friendly_name: Master Bernardo's Night Stand
+      supported_features: 40
+      state: 'on'
+    light.path_hall:
+      supported_color_modes:
+      - brightness
+      friendly_name: Path Hall
+      supported_features: 40
+      state: 'off'
+  metadata:
+    light.master_lights:
+      entity_only: true
+    light.master_nancy_s_night_stand:
+      entity_only: true
+    light.master_bernardo_s_night_stand:
+      entity_only: true
+    light.path_hall:
+      entity_only: true
+- id: '1667343905263'
+  name: Work
+  entities:
+    light.elgato_key_light:
+      min_mireds: 143
+      max_mireds: 344
+      supported_color_modes:
+      - color_temp
+      color_mode: color_temp
+      brightness: 130
+      color_temp: 197
+      hs_color:
+      - 27.087
+      - 18.221
+      rgb_color:
+      - 255
+      - 229
+      - 208
+      xy_color:
+      - 0.369
+      - 0.348
+      friendly_name: Bernardo's Key Light
+      supported_features: 0
+      state: 'on'
+    light.office_shelf:
+      effect_list:
+      - Android
+      - Aurora
+      - Blends
+      - Blink
+      - Blink Rainbow
+      - Bouncing Balls
+      - Bpm
+      - Breathe
+      - Candle
+      - Candle Multi
+      - Candy Cane
+      - Chase
+      - Chase 2
+      - Chase 3
+      - Chase Flash
+      - Chase Flash Rnd
+      - Chase Rainbow
+      - Chase Random
+      - Chunchun
+      - Colorful
+      - Colorloop
+      - Colortwinkles
+      - Colorwaves
+      - Dancing Shadows
+      - Dissolve
+      - Dissolve Rnd
+      - Drip
+      - Dynamic
+      - Dynamic Smooth
+      - Fade
+      - Fairy
+      - Fairytwinkle
+      - Fill Noise
+      - Fire 2012
+      - Fire Flicker
+      - Fireworks
+      - Fireworks 1D
+      - Fireworks Starburst
+      - Flow
+      - Glitter
+      - Gradient
+      - Halloween
+      - Halloween Eyes
+      - Heartbeat
+      - ICU
+      - Juggle
+      - Lake
+      - Lighthouse
+      - Lightning
+      - Loading
+      - Meteor
+      - Meteor Smooth
+      - Multi Comet
+      - Noise 1
+      - Noise 2
+      - Noise 3
+      - Noise 4
+      - Noise Pal
+      - Oscillate
+      - Pacifica
+      - Palette
+      - Percent
+      - Phased
+      - Phased Noise
+      - Plasma
+      - Police
+      - Popcorn
+      - Pride 2015
+      - Railway
+      - Rain
+      - Rainbow
+      - Rainbow Runner
+      - Random Colors
+      - Ripple
+      - Ripple Rainbow
+      - Running
+      - Running Dual
+      - Saw
+      - Scan
+      - Scan Dual
+      - Scanner
+      - Scanner Dual
+      - Sine
+      - Sinelon
+      - Sinelon Dual
+      - Sinelon Rainbow
+      - Solid
+      - Solid Glitter
+      - Solid Pattern
+      - Solid Pattern Tri
+      - Sparkle
+      - Sparkle Dark
+      - Sparkle+
+      - Spots
+      - Spots Fade
+      - Stream
+      - Stream 2
+      - Strobe
+      - Strobe Mega
+      - Strobe Rainbow
+      - Sunrise
+      - Sweep
+      - Sweep Random
+      - TV Simulator
+      - Tetrix
+      - Theater
+      - Theater Rainbow
+      - Traffic Light
+      - Tri Fade
+      - Tri Wipe
+      - Twinkle
+      - Twinklecat
+      - Twinklefox
+      - Twinkleup
+      - Two Dots
+      - Washing Machine
+      - Wipe
+      - Wipe Random
+      supported_color_modes:
+      - rgbw
+      icon: mdi:led-strip-variant
+      friendly_name: Office Shelf
+      supported_features: 36
+      color_mode: rgbw
+      brightness: 156
+      hs_color:
+      - 269.843
+      - 74.902
+      rgb_color:
+      - 159
+      - 64
+      - 255
+      rgbw_color:
+      - 159
+      - 64
+      - 255
+      - 0
+      xy_color:
+      - 0.255
+      - 0.115
+      effect: Solid
+      state: 'on'
+    select.office_shelf_playlist:
+      options: []
+      icon: mdi:play-speed
+      friendly_name: Office Shelf Playlist
+      state: unavailable
+    select.office_shelf_preset:
+      options: []
+      icon: mdi:playlist-play
+      friendly_name: Office Shelf Preset
+      state: unavailable
+    light.office_lights:
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 35
+      friendly_name: Office Lights
+      supported_features: 40
+      state: 'on'
+  metadata:
+    light.office_lights:
+      entity_only: true

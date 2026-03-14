@@ -1,0 +1,175 @@
+- id: '1645679100993'
+  alias: Turn on Dining Lights when the door opens
+  description: ''
+  trigger:
+  - platform: device
+    device_id: 1f4eb2e2cb5ab466562ebc8b622397b6
+    domain: lock
+    entity_id: lock.back_door
+    type: unlocked
+  condition:
+  - condition: sun
+    before: sunrise
+    after: sunset
+  action:
+  - service: light.turn_on
+    data: {}
+    target:
+      entity_id: light.dining_chandelier
+  mode: single
+- id: '1666750060829'
+  alias: Master Closet Motion Activation
+  description: ''
+  use_blueprint:
+    path: homeassistant/motion_light.yaml
+    input:
+      motion_entity: binary_sensor.lumi_lumi_sensor_motion_aq2_iaszone
+      light_target:
+        entity_id:
+        - light.master_closet_her_closet
+        - light.master_closet_his_closet
+      no_motion_wait: 60
+- id: '1666762044067'
+  alias: Bernardo Nightstand
+  description: ''
+  use_blueprint:
+    path: SeanM/zha-aqara-wireless-mini-switch.yaml
+    input:
+      aqara_mini_switch: 384ae339335d91250429b19d8b4bd520
+      button_single_press:
+      - service: light.toggle
+        data:
+          brightness_pct: 60
+        target:
+          entity_id: light.master_bernardo_s_night_stand
+      button_double_press:
+      - service: light.turn_on
+        data:
+          brightness_step: -9
+          transition: 0.2
+        target:
+          entity_id: light.master_bernardo_s_night_stand
+      button_long_press:
+      - service: light.turn_off
+        data:
+          transition: 1
+        target:
+          entity_id:
+          - light.master_bernardo_s_night_stand
+          - light.master_lights
+          - light.path_hall
+- id: '1666762433772'
+  alias: Nancy's Nightstand
+  description: ''
+  use_blueprint:
+    path: SeanM/zha-aqara-wireless-mini-switch.yaml
+    input:
+      aqara_mini_switch: 57cc3d449550e18cccbef5845423ab8a
+      button_single_press:
+      - service: light.toggle
+        data:
+          brightness_pct: 60
+        target:
+          entity_id: light.master_nancy_s_night_stand
+      button_double_press:
+      - service: light.turn_on
+        data:
+          brightness_step: -9
+          transition: 0.2
+        target:
+          entity_id: light.master_nancy_s_night_stand
+      button_long_press:
+      - service: light.turn_off
+        data:
+          transition: 1
+        target:
+          entity_id:
+          - light.master_nancy_s_night_stand
+          - light.master_lights
+          - light.path_hall
+- id: '1666828555492'
+  alias: Guest Left Closet Motion Activated Light
+  description: ''
+  use_blueprint:
+    path: homeassistant/motion_light.yaml
+    input:
+      no_motion_wait: 45
+      motion_entity: binary_sensor.lumi_lumi_sensor_motion_aq2_iaszone_2
+      light_target:
+        entity_id: light.guest_bed_left_closet_light
+- id: '1666828596869'
+  alias: Guest Motion Activated Right Closet Light
+  description: ''
+  use_blueprint:
+    path: homeassistant/motion_light.yaml
+    input:
+      no_motion_wait: 45
+      motion_entity: binary_sensor.lumi_lumi_sensor_motion_aq2_iaszone_3
+      light_target:
+        entity_id:
+        - light.guest_bed_right_closet
+- id: '1669941651731'
+  alias: Landscape Schedule
+  description: ''
+  trigger:
+  - platform: sun
+    event: sunset
+    offset: 0
+  condition:
+  - condition: state
+    entity_id: input_boolean.outdoor_light_schedule
+    state: 'on'
+  action:
+  - service: light.turn_on
+    data: {}
+    target:
+      area_id:
+      - back_door
+      - entry
+    alias: Turn on outdoor lights
+  - wait_for_trigger:
+    - platform: time
+      at: 00:00:00
+    alias: Wait until midnight
+  - service: light.turn_off
+    data: {}
+    target:
+      area_id:
+      - back_door
+      - entry
+  mode: single
+- id: '1670225790760'
+  alias: Stairs Motion Light
+  description: ''
+  trigger:
+  - platform: state
+    entity_id:
+    - binary_sensor.lumi_lumi_sensor_motion_aq2_iaszone_5
+    from: 'off'
+    to: 'on'
+  condition:
+  - condition: state
+    entity_id: light.path_lights
+    state: 'off'
+  action:
+  - service: light.turn_on
+    data: {}
+    target:
+      entity_id: light.path_lights
+  - wait_for_trigger:
+    - platform: state
+      entity_id:
+      - binary_sensor.lumi_lumi_sensor_motion_aq2_iaszone_5
+      from: 'on'
+      to: 'off'
+    continue_on_timeout: true
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 30
+      milliseconds: 0
+  - service: light.turn_off
+    data: {}
+    target:
+      entity_id: light.path_lights
+  mode: restart

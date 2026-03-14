@@ -1,0 +1,152 @@
+
+# Configure a default setup of Home Assistant (frontend, api, etc)
+default_config:
+
+internal_url: http://hass.home
+
+http:
+    server_port: 80
+
+frontend:
+  themes: !include_dir_merge_named themes
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+homeassistant:
+  customize:
+    sensor.drobo_status:
+      templates:
+        icon_color: >
+          if (state == "Normal") return 'green';
+          return 'red';
+
+  customize_glob:
+    sensor.disk*_status:
+      templates:
+        icon_color: >
+          if (state == "Green On") return 'green';
+          return 'red';
+    sensor.epson_*black_ink:
+      templates:
+        icon_color: black
+    sensor.epson_*cyan_ink:
+      templates:
+        icon_color: cyan
+    sensor.epson_*magenta_ink:
+      templates:
+        icon_color: magenta
+    sensor.epson_*yellow_ink:
+      templates:
+        icon_color: yellow
+
+shell_command:
+  restart_savant: 'ssh -i /root/.ssh/id_ed25519 RPM@192.168.4.96 sudo systemctl restart savant-mqtt'
+
+template:
+  - sensor:
+    - unique_id: sports_detroit_red_wings
+      name: Detroit Red Wings Next Game
+      picture: /local/logos/detroit_red_wings.png
+      state: >
+        {% if is_state('calendar.detroit_red_wings', 'on') %}
+          Playing Now
+        {% else %}
+          {% set st = state_attr('calendar.detroit_red_wings', 'start_time') %}
+          {% if st != None %}
+            {{ as_timestamp(st)  | timestamp_custom("%A, %b %d at %-I:%M %p") }}
+          {% else %}
+            No games scheduled
+          {% endif %}
+        {% endif %}
+      attributes:
+        opponent: >
+          {{ state_attr('calendar.detroit_red_wings', 'message') }}
+        date_sortable: >
+          {{ state_attr('calendar.detroit_red_wings', 'start_time') }}
+        network: ESPN
+    - unique_id: sports_seattle_kraken
+      name: Seattle Kraken Next Game
+      picture: /local/logos/seattle_kraken.png
+      state: >
+        {% if is_state('calendar.seattle_kraken', 'on') %}
+          Playing Now
+        {% else %}
+          {% set st = state_attr('calendar.seattle_kraken', 'start_time') %}
+          {% if st != None %}
+            {{ as_timestamp(st)  | timestamp_custom("%A, %b %d at %-I:%M %p") }}
+          {% else %}
+            No games scheduled
+          {% endif %}
+        {% endif %}
+      attributes:
+        opponent: >
+          {{ state_attr('calendar.seattle_kraken', 'message') }}
+        date_sortable: >
+          {{ state_attr('calendar.seattle_kraken', 'start_time') }}
+        network: fuboTV
+    - unique_id: sports_world_cup_2022
+      name: World Cup Next Game
+      picture: /local/logos/fifa_wc_2022.png
+      state: >
+        {% if is_state('calendar.fifa_worldcup_2022', 'on') %}
+          Playing Now
+        {% else %}
+          {% set st = state_attr('calendar.fifa_worldcup_2022', 'start_time') %}
+          {% if st != None %}
+            {{ as_timestamp(st)  | timestamp_custom("%A, %b %d at %-I:%M %p") }}
+          {% else %}
+            No games scheduled
+          {% endif %}
+        {% endif %}
+      attributes:
+        opponent: >
+          {{ state_attr('calendar.fifa_worldcup_2022', 'message') }}
+        date_sortable: >
+          {{ state_attr('calendar.fifa_worldcup_2022', 'start_time') }}
+        network: fuboTV
+    - unique_id: sports_manchester_united
+      name: Manchester United Next Game
+      picture: /local/logos/manchester_united.png
+      state: >
+        {% if is_state('calendar.manchester_united', 'on') %}
+          Playing Now
+        {% else %}
+          {% set st = state_attr('calendar.manchester_united', 'start_time') %}
+          {% if st != None %}
+            {{ as_timestamp(st)  | timestamp_custom("%A, %b %d at %-I:%M %p") }}
+          {% else %}
+            No games scheduled
+          {% endif %}
+        {% endif %}
+      attributes:
+        opponent: >
+          {{ state_attr('calendar.manchester_united', 'message') }}
+        date_sortable: >
+          {{ state_attr('calendar.manchester_united', 'start_time') }}
+        network: fuboTV
+    - unique_id: sports_seattle_sounders_fc
+      name: Seattle Sounders FC Next Game
+      picture: /local/logos/seattle_sounders.png
+      state: >
+        {% if is_state('calendar.seattle_sounders_fc', 'on') %}
+          Playing Now
+        {% else %}
+          {% set st = state_attr('calendar.seattle_sounders_fc', 'start_time') %}
+          {% if st != None %}
+            {{ as_timestamp(st)  | timestamp_custom("%A, %b %d at %-I:%M %p") }}
+          {% else %}
+            No games scheduled
+          {% endif %}
+        {% endif %}
+      attributes:
+        opponent: >
+          {{ state_attr('calendar.seattle_sounders_fc', 'message') }}
+        date_sortable: >
+          {{ state_attr('calendar.seattle_sounders_fc', 'start_time') }}
+        network: fuboTV
